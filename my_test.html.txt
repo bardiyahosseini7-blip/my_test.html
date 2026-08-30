@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سیستم تحلیل سازگاری</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; background-color: #1a1a2e; color: white; text-align: center; padding: 20px; }
+        .container { border: 2px solid #0f3460; padding: 20px; border-radius: 15px; background: #16213e; max-width: 400px; margin: auto; }
+        input { width: 80%; padding: 10px; margin: 10px 0; border-radius: 5px; border: none; }
+        button { background-color: #e94560; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        #result { margin-top: 20px; white-space: pre-line; font-weight: bold; color: #4ecca3; }
+        .loading { color: #fca311; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>--- سیستم تحلیل سازگاری ---</h2>
+    <div id="app">
+        <input type="text" id="name" placeholder="اسمت چیه قهرمان؟"><br>
+        <input type="text" id="sports" placeholder="والیبال بازی می‌کنی؟ (آره/نه)"><br>
+        <input type="text" id="music" placeholder="صدای قشنگی داری؟ (آره/نه)"><br>
+        <button onclick="runAnalysis()">اجرای تحلیل</button>
+    </div>
+    <div id="result"></div>
+</div>
+
+<script>
+function runAnalysis() {
+    const name = document.getElementById('name').value;
+    const sports = document.getElementById('sports').value;
+    const music = document.getElementById('music').value;
+    const resultDiv = document.getElementById('result');
+    const appDiv = document.getElementById('app');
+
+    if(!name || !sports || !music) {
+        alert("لطفاً همه فیلدها را پر کن!");
+        return;
+    }
+
+    appDiv.style.display = 'none';
+    resultDiv.innerHTML = '<span class="loading">در حال پردازش داده‌ها</span>';
+
+    let dots = "";
+    let count = 0;
+    const interval = setInterval(() => {
+        dots += ".";
+        resultDiv.innerHTML = '<span class="loading">در حال پردازش داده‌ها' + dots + '</span>';
+        count++;
+        if (count >= 3) {
+            clearInterval(interval);
+            showResult(name, sports, music);
+        }
+    }, 1000);
+}
+
+function showResult(name, sports, music) {
+    const resultDiv = document.getElementById('result');
+    resultDiv.innerHTML = "";
+
+    if (sports.includes("آره") && music.includes("آره")) {
+        resultDiv.innerHTML = `نتیجه تحلیل برای ${name}:<br>۱۰۰٪ سازگاری! هم ورزشکار، هم هنرمند.<br>پیشنهاد سیستم: باید با هم یه آهنگ بزنیم و بعد بریم والیبال!`;
+    } else {
+        resultDiv.innerHTML = `نتیجه تحلیل برای ${name}:<br>هنوز داده‌های کافی ندارم، ولی به نظر میاد خیلی آدم خاصی هستی.<br>پیشنهاد سیستم: بیا بیشتر آشنا شیم!`;
+    }
+
+    resultDiv.innerHTML += `<br><br>==============================<br>--- پیام مخفی سیستم ---<br>این برنامه رو مخصوص تو نوشتم که بدونی<br>برای آشنایی با آدم‌های خاص، همیشه وقت و انرژی دارم.<br>==============================`;
+}
+</script>
+
+</body>
+</html>
